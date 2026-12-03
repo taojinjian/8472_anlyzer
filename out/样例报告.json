@@ -1,0 +1,451 @@
+{
+  "tool": {
+    "name": "SFF-8472 写码文件分析器",
+    "version": "1.0.0",
+    "specs": "SFF-8472 Rev 12.5a · SFF-8024 Rev 4.13"
+  },
+  "file": {
+    "path": "bin\\25G-AOC-5-Juniper.bin",
+    "name": "25G-AOC-5-Juniper.bin",
+    "size": 128,
+    "sha256": "61ce4501261721d8c612e3d93fc42b9becae52eec09654692760a489dd8887cd"
+  },
+  "layout": {
+    "code": "A0_LOWER_128",
+    "description": "A0h 页低 128 字节 (Serial ID + 厂商区)"
+  },
+  "summary": {
+    "identifier": "SFP/SFP+/SFP28 及后续 (SFF-8472 管理接口)",
+    "is_cable": true,
+    "cable_type": "有源线缆 (Active Cable)",
+    "nominal_rate_gbd": 25.75,
+    "length_desc": "线缆长度 5.1 m",
+    "wavelength_nm": null,
+    "vendor": "JTOP",
+    "part_number": "JTSFP28-25GAOC5",
+    "serial": "JTA2026110017",
+    "date_code": "2026-11-26 (批次: 空)",
+    "calibration": "内部校准",
+    "rev_compliance": "Rev 12.3"
+  },
+  "checksums": [
+    {
+      "name": "CC_BASE",
+      "page": "A0h",
+      "address": 63,
+      "stored": "D8h",
+      "computed": "D8h",
+      "valid": true,
+      "covers": "A0h 字节 0-62 (0x00-0x3E)",
+      "note": null
+    },
+    {
+      "name": "CC_EXT",
+      "page": "A0h",
+      "address": 95,
+      "stored": "8Eh",
+      "computed": "8Eh",
+      "valid": true,
+      "covers": "A0h 字节 64-94 (0x40-0x5E)",
+      "note": null
+    }
+  ],
+  "warnings": [
+    "字节 2 连接器码 0Bh (光尾纤) 与线缆类产品不符, 疑似厂商误填 (通常应为 07h LC)。"
+  ],
+  "pages": {
+    "A0h": [
+      {
+        "section": "基础标识 (Base ID)",
+        "address": 0,
+        "size": 1,
+        "raw_hex": "03",
+        "field": "标识符 (Identifier)",
+        "value": "03h = SFP/SFP+/SFP28 及后续 (SFF-8472 管理接口)",
+        "note": null,
+        "kind": "code"
+      },
+      {
+        "section": "基础标识 (Base ID)",
+        "address": 1,
+        "size": 1,
+        "raw_hex": "04",
+        "field": "扩展标识符 (Ext. Identifier)",
+        "value": "04h = GBIC/SFP 功能仅由 2-wire 接口 ID 定义 (SFP 应设为 04h)",
+        "note": null,
+        "kind": "code"
+      },
+      {
+        "section": "基础标识 (Base ID)",
+        "address": 2,
+        "size": 1,
+        "raw_hex": "0B",
+        "field": "连接器 (Connector)",
+        "value": "0Bh = 光尾纤 (Optical Pigtail)",
+        "note": "光尾纤通常不适用于线缆类模块 (此类产品物理连接器通常为 LC), 厂商疑似误填 — 按 SFF-8024 Table 4-3 如实解码",
+        "kind": "code"
+      },
+      {
+        "section": "收发合规码 (Compliance Codes)",
+        "address": 3,
+        "size": 1,
+        "raw_hex": "00",
+        "field": "10G 以太网 / InfiniBand 合规码",
+        "value": "无置位 (0)",
+        "note": null,
+        "kind": "bits"
+      },
+      {
+        "section": "收发合规码 (Compliance Codes)",
+        "address": 4,
+        "size": 1,
+        "raw_hex": "00",
+        "field": "ESCON / SONET 合规码",
+        "value": "无置位 (0)",
+        "note": null,
+        "kind": "bits"
+      },
+      {
+        "section": "收发合规码 (Compliance Codes)",
+        "address": 5,
+        "size": 1,
+        "raw_hex": "00",
+        "field": "SONET 合规码 (续)",
+        "value": "无置位 (0)",
+        "note": null,
+        "kind": "bits"
+      },
+      {
+        "section": "收发合规码 (Compliance Codes)",
+        "address": 6,
+        "size": 1,
+        "raw_hex": "00",
+        "field": "以太网合规码 (Ethernet)",
+        "value": "无置位 (0)",
+        "note": null,
+        "kind": "bits"
+      },
+      {
+        "section": "收发合规码 (Compliance Codes)",
+        "address": 7,
+        "size": 1,
+        "raw_hex": "00",
+        "field": "FC 链路长度 (Link Length)",
+        "value": "无置位 (0)",
+        "note": null,
+        "kind": "bits"
+      },
+      {
+        "section": "收发合规码 (Compliance Codes)",
+        "address": 8,
+        "size": 1,
+        "raw_hex": "08",
+        "field": "FC 技术 / SFP+ 线缆技术",
+        "value": "bit3: 有源线缆 (Active Cable)",
+        "note": null,
+        "kind": "bits"
+      },
+      {
+        "section": "收发合规码 (Compliance Codes)",
+        "address": 9,
+        "size": 1,
+        "raw_hex": "00",
+        "field": "FC 传输介质 (Transmission Media)",
+        "value": "无置位 (0)",
+        "note": null,
+        "kind": "bits"
+      },
+      {
+        "section": "收发合规码 (Compliance Codes)",
+        "address": 10,
+        "size": 1,
+        "raw_hex": "00",
+        "field": "FC 速度 (Speed)",
+        "value": "无置位 (0)",
+        "note": null,
+        "kind": "bits"
+      },
+      {
+        "section": "编码与速率 (Encoding & Rate)",
+        "address": 11,
+        "size": 1,
+        "raw_hex": "03",
+        "field": "编码 (Encoding)",
+        "value": "03h = NRZ",
+        "note": null,
+        "kind": "code"
+      },
+      {
+        "section": "编码与速率 (Encoding & Rate)",
+        "address": 12,
+        "size": 1,
+        "raw_hex": "FF",
+        "field": "标称速率 (Signaling Rate, Nominal)",
+        "value": "FFh = 速率 >25.4 GBd → 标称速率由字节 66 给出 (250 MBd 单位)",
+        "note": "byte 12 = FFh: 高速率路径, 本字节的常规含义不适用",
+        "kind": "code"
+      },
+      {
+        "section": "编码与速率 (Encoding & Rate)",
+        "address": 13,
+        "size": 1,
+        "raw_hex": "00",
+        "field": "速率标识符 (Rate Identifier)",
+        "value": "00h = 未指定 (Unspecified)",
+        "note": null,
+        "kind": "code"
+      },
+      {
+        "section": "链路长度 (Link Length)",
+        "address": 14,
+        "size": 1,
+        "raw_hex": "00",
+        "field": "SMF 长度 (km) / 铜缆衰减 @12.9 GHz",
+        "value": "未知/未提供 (0 dB)",
+        "note": null,
+        "kind": "code"
+      },
+      {
+        "section": "链路长度 (Link Length)",
+        "address": 15,
+        "size": 1,
+        "raw_hex": "00",
+        "field": "SMF 长度 (100m) / 铜缆衰减 @25.78 GHz",
+        "value": "未知/未提供 (0 dB)",
+        "note": null,
+        "kind": "code"
+      },
+      {
+        "section": "链路长度 (Link Length)",
+        "address": 16,
+        "size": 1,
+        "raw_hex": "00",
+        "field": "长度 (50µm OM2)",
+        "value": "不支持",
+        "note": null,
+        "kind": "code"
+      },
+      {
+        "section": "链路长度 (Link Length)",
+        "address": 17,
+        "size": 1,
+        "raw_hex": "00",
+        "field": "长度 (62.5µm OM1)",
+        "value": "不支持",
+        "note": null,
+        "kind": "code"
+      },
+      {
+        "section": "链路长度 (Link Length)",
+        "address": 18,
+        "size": 1,
+        "raw_hex": "05",
+        "field": "长度 (50µm OM4) / 线缆长度 (Active/Copper)",
+        "value": "线缆长度 = 5 m",
+        "note": "若按光模块解读, 此字节表示 OM4 长度 = 50 m",
+        "kind": "code"
+      },
+      {
+        "section": "链路长度 (Link Length)",
+        "address": 19,
+        "size": 1,
+        "raw_hex": "01",
+        "field": "长度 (50µm OM3) / 线缆附加长度 (Table 6-1)",
+        "value": "附加长度 = 1 × 0.1 = 0.1 m; 总长 = 5 + 0.1 = 5.1 m",
+        "note": "按 Table 6-1 (bits7-6 乘数 00b × 0.1, bits5-0 基准 1 m); 若按光模块解读, 此字节表示 OM3 长度 = 10 m",
+        "kind": "code"
+      },
+      {
+        "section": "厂商信息 (Vendor Info)",
+        "address": 20,
+        "size": 16,
+        "raw_hex": "4A 54 4F 50 20 20 20 20 20 20 20 20 20 20 20 20",
+        "field": "厂商名称 (Vendor Name)",
+        "value": "JTOP",
+        "note": null,
+        "kind": "ascii"
+      },
+      {
+        "section": "收发合规码 (Compliance Codes)",
+        "address": 36,
+        "size": 1,
+        "raw_hex": "01",
+        "field": "扩展规范合规码 (Ext. Specification Compliance)",
+        "value": "01h = 100G AOC 有源光缆(重定时)或 25GAUI C2M AOC, 最差 BER 5×10⁻⁵",
+        "note": null,
+        "kind": "code"
+      },
+      {
+        "section": "厂商信息 (Vendor Info)",
+        "address": 37,
+        "size": 3,
+        "raw_hex": "00 00 00",
+        "field": "厂商 OUI (IEEE Company ID)",
+        "value": "00:00:00 = 未指定",
+        "note": null,
+        "kind": "code"
+      },
+      {
+        "section": "厂商信息 (Vendor Info)",
+        "address": 40,
+        "size": 16,
+        "raw_hex": "4A 54 53 46 50 32 38 2D 32 35 47 41 4F 43 35 20",
+        "field": "厂商料号 (Vendor PN)",
+        "value": "JTSFP28-25GAOC5",
+        "note": null,
+        "kind": "ascii"
+      },
+      {
+        "section": "厂商信息 (Vendor Info)",
+        "address": 56,
+        "size": 4,
+        "raw_hex": "31 2E 30 20",
+        "field": "厂商版本 (Vendor Rev)",
+        "value": "1.0",
+        "note": null,
+        "kind": "ascii"
+      },
+      {
+        "section": "波长/线缆规格 (Wavelength / Cable Spec)",
+        "address": 60,
+        "size": 2,
+        "raw_hex": "03 52",
+        "field": "波长 (nm) / 线缆规格合规 (Table 8-1/8-2)",
+        "value": "有源线缆规格位 (Table 8-2): 符合 FC-PI-4 附录 H; 符合 SFF-8431 附录 E",
+        "note": "保留位被置位 (异常): 字节61.bit6, 字节61.bit4, 字节61.bit1; 该 16 位值若按波长解读为 850 nm — 疑似厂商按波长填写 (AOC 常见做法)",
+        "kind": "code"
+      },
+      {
+        "section": "收发合规码 (Compliance Codes)",
+        "address": 62,
+        "size": 1,
+        "raw_hex": "00",
+        "field": "FC 速度 2 (Fibre Channel Speed 2)",
+        "value": "无置位 (0)",
+        "note": null,
+        "kind": "bits"
+      },
+      {
+        "section": "校验和 (Checksum)",
+        "address": 63,
+        "size": 1,
+        "raw_hex": "D8",
+        "field": "CC_BASE (校验和)",
+        "value": "见「校验和验证」",
+        "note": null,
+        "kind": "checksum"
+      },
+      {
+        "section": "选项 (Options)",
+        "address": 64,
+        "size": 1,
+        "raw_hex": "08",
+        "field": "选项 (Options) 字节 64",
+        "value": "bit3: 内置 Retimer 或 CDR",
+        "note": null,
+        "kind": "bits"
+      },
+      {
+        "section": "选项 (Options)",
+        "address": 65,
+        "size": 1,
+        "raw_hex": "1A",
+        "field": "选项 (Options) 字节 65",
+        "value": "bit4: TX_DISABLE 已实现; bit3: TX_FAULT 信号已实现; bit1: Rx_LOS 已实现 (按 SFF-8419 定义)",
+        "note": null,
+        "kind": "bits"
+      },
+      {
+        "section": "编码与速率 (Encoding & Rate)",
+        "address": 66,
+        "size": 1,
+        "raw_hex": "67",
+        "field": "速率上限裕量 / 标称速率(byte12=FFh 时)",
+        "value": "67h = 103 × 250 MBd = 25.75 GBd (标称速率)",
+        "note": null,
+        "kind": "code"
+      },
+      {
+        "section": "编码与速率 (Encoding & Rate)",
+        "address": 67,
+        "size": 1,
+        "raw_hex": "00",
+        "field": "速率下限裕量 / 容差(byte12=FFh 时)",
+        "value": "00h = 未用",
+        "note": null,
+        "kind": "code"
+      },
+      {
+        "section": "厂商信息 (Vendor Info)",
+        "address": 68,
+        "size": 16,
+        "raw_hex": "4A 54 41 32 30 32 36 31 31 30 30 31 37 20 20 20",
+        "field": "厂商序列号 (Vendor SN)",
+        "value": "JTA2026110017",
+        "note": null,
+        "kind": "ascii"
+      },
+      {
+        "section": "厂商信息 (Vendor Info)",
+        "address": 84,
+        "size": 8,
+        "raw_hex": "32 36 31 31 32 36 20 20",
+        "field": "日期码 (Date Code, YYMMDD+批次)",
+        "value": "2026-11-26 (批次: 空)",
+        "note": null,
+        "kind": "ascii"
+      },
+      {
+        "section": "诊断监控类型 (Diagnostic Type)",
+        "address": 92,
+        "size": 1,
+        "raw_hex": "68",
+        "field": "诊断监控类型 (Diagnostic Monitoring Type)",
+        "value": "bit6: 已实现数字诊断监控 (DDM); bit5: 内部校准; bit3: 接收功率测量类型 (1=平均功率, 0=OMA)",
+        "note": null,
+        "kind": "bits"
+      },
+      {
+        "section": "诊断监控类型 (Diagnostic Type)",
+        "address": 93,
+        "size": 1,
+        "raw_hex": "F0",
+        "field": "增强选项 (Enhanced Options)",
+        "value": "bit7: 已实现告警/警告标志; bit6: 已实现软 TX_DISABLE 控制与监控; bit5: 已实现软 TX_FAULT 监控; bit4: 已实现软 RX_LOS 监控",
+        "note": null,
+        "kind": "bits"
+      },
+      {
+        "section": "诊断监控类型 (Diagnostic Type)",
+        "address": 94,
+        "size": 1,
+        "raw_hex": "08",
+        "field": "SFF-8472 合规版本 (Compliance)",
+        "value": "08h = Rev 12.3",
+        "note": null,
+        "kind": "code"
+      },
+      {
+        "section": "校验和 (Checksum)",
+        "address": 95,
+        "size": 1,
+        "raw_hex": "8E",
+        "field": "CC_EXT (校验和)",
+        "value": "见「校验和验证」",
+        "note": null,
+        "kind": "checksum"
+      },
+      {
+        "section": "厂商自定义区 (Vendor Specific)",
+        "address": 96,
+        "size": 32,
+        "raw_hex": "37 34 30 2D 30 38 34 36 36 36 20 52 45 56 20 30 31 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20",
+        "field": "厂商自定义区 (Vendor Specific, 字节 96-127)",
+        "value": "'740-084666 REV 01'",
+        "note": null,
+        "kind": "vendor"
+      }
+    ],
+    "A2h": null
+  }
+}
